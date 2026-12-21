@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
 <title>Lớp tiếng Trung thầy Thịnh 🐼</title>
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
 <style>body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#fff6ec;font:600 18px system-ui,sans-serif;color:#3a2e4d}</style>
 </head>
 <body>
@@ -14,7 +16,8 @@
    Dữ liệu vẫn nằm trong Google Sheet; sửa Index.html bên Apps Script và triển khai lại là trang này tự cập nhật. */
 var CONG = 'https://script.google.com/macros/s/AKfycbwvMfLoLcv5XCkEii2xODvLm9kDbf42sqW8yzkkhLqLSHKdOgcCXs6s-6ETmM0xtnv-/exec';
 var KHOA = 'onbai-trang';
-function hien(html) { document.open(); document.write(html); document.close(); }
+var ICON = '<link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png">';
+function hien(html) { html = html.replace(/<head[^>]*>/i, function (m) { return m + ICON; }); document.open(); document.write(html); document.close(); }
 async function layMoi() {
   const r = await fetch(CONG, { method: 'POST', credentials: 'omit', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: '{"fn":"maTrang"}' });
   const t = await r.text();
